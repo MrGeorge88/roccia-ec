@@ -90,7 +90,7 @@
     // T1: el pajonal (s1.mid) crece desde abajo y sale por arriba como franja; la escena 2 aparece bajo su línea.
     let t = lin(p, ...T[0]);
     if (t > 0 && t < 1) {
-      const g = S[0].mid, GT = 62; // borde superior del pasto, % del cuadro
+      const g = S[0].mid, GT = 71; // borde superior del pasto, % del cuadro
       const sc = 1 + .5 * ease(lin(t, 0, .3)), y = -110 * ease(lin(t, .2, 1));
       const grassTop = 100 - (100 - GT) * sc + y;
       const edge = clamp(grassTop + 18, 0, 100);
