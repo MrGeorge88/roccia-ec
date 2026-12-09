@@ -98,59 +98,65 @@
   <button type="button" class="sel-arrow prev" aria-label="Sabor anterior">&#8249;</button>
   <button type="button" class="sel-arrow next" aria-label="Sabor siguiente">&#8250;</button>
   <div class="sel-thumbs" id="sel-thumbs" role="group" aria-label="Todos los sabores"></div>
-  <p class="sr-only" id="sel-live" aria-live="polite"></p>
+  <p class="sr-only sel-live" id="sel-live" aria-live="polite"></p>
+</section>
+
+<section class="sel" id="casa" data-items="ROCCIA_CASA" data-dir="casa" data-tabs="no" aria-label="De la casa" aria-roledescription="carrusel">
+  <div class="sel-name" aria-hidden="true"><span class="nm"></span><span class="nm"></span></div>
+  <p class="sel-kick">De la casa</p>
+  <div class="sel-follow"><div class="sel-float"><img class="ph" alt="" draggable="false"><img class="ph" alt="" draggable="false"></div></div>
+  <div class="sel-copy">
+    <p class="sel-eyebrow"></p>
+    <h2></h2>
+    <p class="sel-phrase"></p>
+    <div class="sel-meta"><span class="sel-price"></span><span class="sel-count"></span></div>
+    <p class="sel-note">Café italiano con grano illy. Precio en el local; en delivery puede variar.</p>
+  </div>
+  <button type="button" class="sel-arrow prev" aria-label="Anterior">&#8249;</button>
+  <button type="button" class="sel-arrow next" aria-label="Siguiente">&#8250;</button>
+  <div class="sel-thumbs" role="group" aria-label="Todo De la casa"></div>
+  <p class="sr-only sel-live" aria-live="polite"></p>
 </section>
 
 <main id="mas">
-  <section class="sec" id="casa" aria-labelledby="casa-h">
-    <div class="wrap">
-      <h2 id="casa-h">De la casa.</h2>
-      <p class="lede">Además del gelato por tamaños, servimos café italiano con grano illy y estas creaciones, recién hechas.</p>
-      <ul class="cards">
-        <li><img src="/assets/img/creations/affogato.webp" alt="Affogato: espresso illy sobre gelato de vainilla" width="1122" height="1402" loading="lazy"><h3>Affogato</h3><p>Espresso illy sobre vainilla artesanal.</p><span class="price">$4.90</span></li>
-        <li><img src="/assets/img/creations/brioscia.webp" alt="Brioscia: brioche italiana rellena de gelato" width="1122" height="1402" loading="lazy"><h3>Brioscia</h3><p>Brioche italiana con gelato.</p><span class="price">$5.40</span></li>
-        <li><img src="/assets/img/creations/brownie-v2.webp" alt="Brownie con una bola de gelato y sirope de dulce de leche" width="1122" height="1402" loading="lazy"><h3>Brownie con helado</h3><p>Con sirope de dulce de leche.</p><span class="price">$5.50</span></li>
-        <li><img src="/assets/img/creations/torta.webp" alt="Torta helada de capas de gelato y crocante" width="1086" height="1448" loading="lazy"><h3>Torta helada</h3><p>Capa sobre capa de gelato y crocante.</p><span class="price">$5.90</span></li>
-        <li><img src="/assets/img/creations/frappe.webp" alt="Frappé de café con crema y sirope de chocolate" width="1122" height="1402" loading="lazy"><h3>Frappé</h3><p>Café batido cremoso.</p><span class="price">$5.50</span></li>
-        <li><img src="/assets/img/creations/paleta.webp" alt="Paleta de gelato con baño, sirope de chocolate y toppings" width="1122" height="1402" loading="lazy"><h3>Paletas de gelato</h3><p>El gelato de la vitrina, en paleta.</p><span class="price">$2.75</span></li>
-      </ul>
-      <p class="note">Carta completa en el local. Los precios de delivery están en Uber Eats y Rappi.</p>
-    </div>
-  </section>
-
-  <section class="sec" id="visitanos" aria-labelledby="vis-h">
-    <div class="wrap visit">
-      <figure class="visit-photo"><img src="/assets/img/hero-helado.webp" alt="Una clienta disfruta un gelato Roccia en la terraza del local en Briza Cumbayá" width="1448" height="1086" loading="lazy"></figure>
-      <div>
-        <h2 id="vis-h">Ven a sentarte un rato.</h2>
-        <dl class="facts">
-          <div><dt>Dónde</dt><dd>Briza Cumbayá, Av. Francisco de Orellana y Tajamar, Cumbayá, Quito 170901</dd></div>
-          <div><dt>Horario</dt><dd>Todos los días, de 10:00 a 20:00. Delivery desde las 11:30.</dd></div>
-          <div><dt>Contacto</dt><dd><a href="https://wa.me/593963997478">+593 96 399 7478</a> · <a href="mailto:hola@rocciaheladeria.com">hola@rocciaheladeria.com</a></dd></div>
-        </dl>
+  <section class="vis" id="visitanos" aria-labelledby="vis-h">
+    <img class="vis-bg" src="/assets/img/hero-helado.webp" alt="Una clienta disfruta un gelato Roccia en la terraza del local en Briza Cumbayá" width="1448" height="1086" loading="lazy">
+    <div class="vis-in">
+      <p class="eyebrow">Visítanos</p>
+      <h2 id="vis-h">Ven a sentarte un rato.</h2>
+      <dl class="facts">
+        <div><dt>Dónde</dt><dd>Briza Cumbayá, Av. Francisco de Orellana y Tajamar, Cumbayá, Quito 170901</dd></div>
+        <div><dt>Horario</dt><dd>Todos los días, de 10:00 a 20:00. Delivery desde las 11:30.</dd></div>
+        <div><dt>Contacto</dt><dd><a href="https://wa.me/593963997478">+593 96 399 7478</a> · <a href="mailto:hola@rocciaheladeria.com">hola@rocciaheladeria.com</a></dd></div>
+      </dl>
+      <div class="row">
+        <a class="btn-solid big" href="https://maps.google.com/?q=Roccia+Helader%C3%ADa+Briza+Cumbay%C3%A1" target="_blank" rel="noopener">Cómo llegar</a>
+      </div>
+      <div class="order" id="pedir">
+        <p>¿Prefieres en casa? Llega en envase térmico a Cumbayá, Tumbaco y Quito.</p>
         <div class="row">
-          <a class="btn-solid big" href="https://maps.google.com/?q=Roccia+Helader%C3%ADa+Briza+Cumbay%C3%A1" target="_blank" rel="noopener">Cómo llegar</a>
-        </div>
-        <div class="order" id="pedir">
-          <p>¿Prefieres en casa? Llega en envase térmico a Cumbayá, Tumbaco y Quito.</p>
-          <div class="row">
-            <a class="btn-line light" href="https://www.ubereats.com/ec/store/roccia-heladeria-quito/ykuLU1U_WnS1XdmfUux0dw" target="_blank" rel="noopener">Pedir en Uber Eats</a>
-            <a class="btn-line light" href="https://www.rappi.com.ec/restaurantes/46500-roccia" target="_blank" rel="noopener">Pedir en Rappi</a>
-          </div>
+          <a class="btn-line light" href="https://www.ubereats.com/ec/store/roccia-heladeria-quito/ykuLU1U_WnS1XdmfUux0dw" target="_blank" rel="noopener">Pedir en Uber Eats</a>
+          <a class="btn-line light" href="https://www.rappi.com.ec/restaurantes/46500-roccia" target="_blank" rel="noopener">Pedir en Rappi</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="sec" id="resenas" aria-labelledby="res-h">
+  <section class="sec res" id="resenas" aria-labelledby="res-h">
     <div class="wrap">
-      <h2 id="res-h">5.0 en Google, con más de 105 reseñas.</h2>
+      <div class="res-head">
+        <p class="res-num" aria-hidden="true">5.0</p>
+        <div>
+          <p class="res-stars" aria-hidden="true">★★★★★</p>
+          <h2 id="res-h">5.0 en Google, con más de 105 reseñas.</h2>
+        </div>
+      </div>
       <ul class="quotes">
         <li><blockquote>El mejor pistacho de todo Ecuador.</blockquote><cite>Luis Galarza</cite></li>
         <li><blockquote>Riquísimo, como estar en Buenos Aires comiendo dulce de leche.</blockquote><cite>Santiago Rubio</cite></li>
         <li><blockquote>¡La mejor affogato de todo Quito! La atención de todos es maravillosa.</blockquote><cite>Aricya Locus</cite></li>
       </ul>
-      <a class="btn-line light" href="https://www.google.com/maps/place/Roccia+Helader%C3%ADa/@-0.2022306,-78.427118,19.25z/data=!4m8!3m7!1s0x91d5917386825d1f:0x3e270d756a63e4d!8m2!3d-0.2019223!4d-78.4265223!9m1!1b1!16s%2Fg%2F11ymmn92jn?entry=ttu" target="_blank" rel="noopener">Leer las reseñas en Google</a>
+      <a class="btn-line" href="https://www.google.com/maps/place/Roccia+Helader%C3%ADa/@-0.2022306,-78.427118,19.25z/data=!4m8!3m7!1s0x91d5917386825d1f:0x3e270d756a63e4d!8m2!3d-0.2019223!4d-78.4265223!9m1!1b1!16s%2Fg%2F11ymmn92jn?entry=ttu" target="_blank" rel="noopener">Leer las reseñas en Google</a>
     </div>
   </section>
 
@@ -168,8 +174,8 @@
 
   <section class="closer">
     <div class="split">
-      <a class="door" href="/eventos"><span class="k">Eventos</span><span class="t">Gelato para tu boda, cumpleaños o empresa.</span></a>
-      <a class="door" href="/mayoristas"><span class="k">Mayoristas</span><span class="t">Gelato para restaurantes, hoteles y cafeterías.</span></a>
+      <a class="door" href="/eventos"><img src="/assets/img/paginas/eventos-hero-1920.webp" alt="" loading="lazy" width="1920" height="1080"><span class="k">Eventos</span><span class="t">Gelato para tu boda, cumpleaños o empresa.</span></a>
+      <a class="door" href="/mayoristas"><img src="/assets/img/paginas/mayoristas-hero-1920.webp" alt="" loading="lazy" width="1920" height="1080"><span class="k">Mayoristas</span><span class="t">Gelato para restaurantes, hoteles y cafeterías.</span></a>
     </div>
     <img class="lockup" src="/assets/img/logo-crema.png" alt="Roccia" width="180" height="89" loading="lazy">
     <p class="cl-s"><a href="https://instagram.com/roccia_ec" target="_blank" rel="noopener">@roccia_ec</a> · <a href="https://wa.me/593963997478">WhatsApp</a> · <a href="mailto:hola@rocciaheladeria.com">hola@rocciaheladeria.com</a></p>

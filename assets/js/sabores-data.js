@@ -30,3 +30,13 @@ window.ROCCIA_CARTA = [
   ["Dulces de leche", ["Dulce de leche", "Dulce de leche granizado"]],
   ["Edición limitada", ["Dulce banana", "Chocolate Dubai", "Cotton candy", "Yogurt pistacho", "Cookie dough"]]
 ];
+
+// De la casa: creaciones del local (selector con fotos en /assets/img/casa)
+window.ROCCIA_CASA = [
+  { slug: "affogato", name: "Affogato", group: "Con café", bg: "#3B2416", fg: "#faf4e0", price: "$4.90", phrase: "Espresso illy, recién hecho, sobre gelato de vainilla.", alt: "Affogato: espresso sobre gelato de vainilla en taza blanca" },
+  { slug: "brioscia", name: "Brioscia", group: "Para compartir", bg: "#E2B77A", fg: "#50351c", price: "$5.40", phrase: "Brioche italiana abierta y rellena de gelato.", alt: "Brioscia: brioche rellena de gelato de frutilla" },
+  { slug: "brownie", name: "Brownie con gelato", group: "Para compartir", bg: "#6B3F26", fg: "#faf4e0", price: "$5.50", phrase: "Brownie de chocolate con gelato de dulce de leche y su sirope.", alt: "Brownie con gelato de dulce de leche servido con paleta" },
+  { slug: "torta-helada", name: "Torta helada", group: "Para compartir", bg: "#E9DFC9", fg: "#50351c", price: "$5.90", phrase: "Capa sobre capa de gelato y crocante.", alt: "Porción de torta helada en capas" },
+  { slug: "frappe", name: "Frappé", group: "Con café", bg: "#C29A72", fg: "#50351c", price: "$5.50", phrase: "Café batido, frío y cremoso.", alt: "Frappé de café con crema y sirope de chocolate" },
+  { slug: "paletas", name: "Paletas", group: "Para llevar", bg: "#871d08", fg: "#faf4e0", price: "$2.75", phrase: "El gelato de la vitrina, en paleta, con baño y toppings.", alt: "Dos paletas de gelato bañadas en chocolate" }
+];

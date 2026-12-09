@@ -50,9 +50,22 @@ def near_layer(cup, W, H):
     return out
 
 
+def producto(im, out, k):
+    """Pieza recortada en un lienzo 4:5 transparente: -1200 (960 px), -720 (576 px) y -thumb."""
+    im = im.convert("RGBA")
+    im = im.crop(im.getbbox())
+    cw = max(im.width, round(im.height * .8)); ch = round(cw / .8)
+    canvas = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
+    canvas.alpha_composite(im, ((cw - im.width) // 2, (ch - im.height) // 2))
+    save(canvas, os.path.join(out, f"{k}-1200.webp"), 960)
+    save(canvas, os.path.join(out, f"{k}-720.webp"), 576)
+    save(canvas, os.path.join(out, f"{k}-thumb.webp"), 120, 78)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--raw", help="carpeta con los PNG originales (se usa como caché)")
+    ap.add_argument("--solo", action="store_true", help="solo productos (De la casa, Eventos, Mayoristas) y portadas de páginas")
     a = ap.parse_args()
     m = json.load(open(os.path.join(ROOT, "tools/imagenes-manifest.json")))
     base = m["base"]
@@ -60,6 +73,10 @@ def main():
 
     jobs = [("esc", k, v) for k, v in m["escenas"].items() if not k.endswith(".full") or k == "s1.full"]
     jobs += [("sab", k, v) for k, v in m["sabores"].items()]
+    jobs += [("prod", k, v) for k, v in m.get("productos", {}).items()]
+    jobs += [("pag", k, v) for k, v in m.get("paginas", {}).items()]
+    if a.solo:  # solo productos y portadas de páginas (más rápido)
+        jobs = [j for j in jobs if j[0] in ("prod", "pag")]
     with ThreadPoolExecutor(6) as ex:
         imgs = dict(zip([(t, k) for t, k, _ in jobs], ex.map(lambda j: fetch(base, j[2], a.raw, j[1]), jobs)))
 
@@ -89,16 +106,29 @@ def main():
     for (t, k), im in imgs.items():
         if t != "sab":
             continue
-        im = im.convert("RGBA")
-        im = im.crop(im.getbbox())
-        # lienzo 4:5 con el vaso centrado y un margen
-        cw = max(im.width, round(im.height * .8)) ; ch = round(cw / .8)
-        canvas = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
-        canvas.alpha_composite(im, ((cw - im.width) // 2, (ch - im.height) // 2))
-        save(canvas, os.path.join(SAB, f"{k}-1200.webp"), 960)
-        save(canvas, os.path.join(SAB, f"{k}-720.webp"), 576)
-        save(canvas, os.path.join(SAB, f"{k}-thumb.webp"), 120, 78)
+        producto(im, SAB, k)
         print("sabor", k)
+
+    for (t, k), im in imgs.items():
+        if t != "prod":
+            continue
+        d, slug = k.split("/")
+        out = os.path.join(ROOT, "assets/img", d); os.makedirs(out, exist_ok=True)
+        producto(im, out, slug)
+        print("producto", k)
+
+    pag = os.path.join(ROOT, "assets/img/paginas"); os.makedirs(pag, exist_ok=True)
+    for (t, k), im in imgs.items():
+        if t != "pag":
+            continue
+        im = im.convert("RGB").resize((3840, 2160), Image.LANCZOS)
+        save(im, os.path.join(pag, f"{k}-3840.webp"), 3840, 78)
+        save(im, os.path.join(pag, f"{k}-1920.webp"), 1920, 80)
+        og = im.resize((1200, 675), Image.LANCZOS).crop((0, 22, 1200, 652))
+        og.save(os.path.join(pag, k.replace("-hero", "-og") + ".jpg"), "JPEG", quality=84)
+        print("página", k)
+    if a.solo:
+        print("listo"); return
 
     js = "// Generado por tools/build_images.py\nwindow.ROCCIA_LAYERS = " + json.dumps(layers, indent=1) + ";\n"
     open(os.path.join(ROOT, "assets/js/layers.js"), "w").write(js)

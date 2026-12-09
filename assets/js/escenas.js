@@ -152,7 +152,7 @@
     // Los textos del selector se apagan justo antes de tocar la cabecera
     const fo = (el) => { if (!el) return; const r = el.getBoundingClientRect(); const rest = r.top - sr.top; const span = Math.max(1, Math.min(48, rest - hb)); const k = clamp((r.top - hb) / span); el.style.opacity = k.toFixed(3); el.style.pointerEvents = k < .1 ? "none" : ""; };
     [...$("#sel-copy").children, $(".sel-kick"), $(".sel-tabs"), $("#sel-thumbs"), ...$$(".sel-arrow")].forEach(fo);
-    const insel = sr.top < 80 && mr.top > hb;
+    const insel = $$(".sel").some((el) => { const r = el.getBoundingClientRect(); return r.top < hb && r.bottom > hb; });
     top.classList.toggle("insel", insel);
     top.classList.toggle("veil3", !insel && scrollY / maxScroll() > .55 && scrollY < trackH);
     top.classList.toggle("over", !insel && mr.top < 90);
