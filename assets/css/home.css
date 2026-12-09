@@ -331,3 +331,4 @@ dialog h2{color:var(--prof)}
 .cover-logo{height:auto;width:min(54vw,88dvh,980px)}
 .pt .cover-title{top:16%}
 .pt .cover-logo{width:min(78vw,50dvh)}
+.cards img,.visit-photo img{height:auto}
