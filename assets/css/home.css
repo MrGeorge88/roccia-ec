@@ -327,8 +327,8 @@ dialog h2{color:var(--prof)}
 }
 .wipe{visibility:hidden;z-index:3}
 #mas::before{display:none}
-.cover-title{top:19%}
-.cover-logo{height:auto;width:min(54vw,88dvh,980px)}
+.cover-title{top:10%}
+.cover-logo{height:auto;width:min(46vw,74dvh,840px)}
 .pt .cover-title{top:16%}
 .pt .cover-logo{width:min(78vw,50dvh)}
 .cards img,.visit-photo img{height:auto}
