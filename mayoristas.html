@@ -23,13 +23,59 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebPage",
-  "name": "Mayoristas — Roccia Heladería",
-  "description": "Servicio mayorista de gelato artesanal Roccia para restaurantes, hoteles y eventos en Quito y valles.",
-  "url": "https://roccia.ec/mayoristas",
-  "isPartOf": { "@id": "https://roccia.ec/#business" },
-  "about": { "@id": "https://roccia.ec/#business" },
-  "mainEntity": { "@id": "https://roccia.ec/#business" }
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Mayoristas — Roccia Heladería",
+      "description": "Servicio mayorista de gelato artesanal Roccia para restaurantes, hoteles y eventos en Quito y valles.",
+      "url": "https://roccia.ec/mayoristas",
+      "isPartOf": {
+        "@id": "https://roccia.ec/#business"
+      },
+      "about": {
+        "@id": "https://roccia.ec/#business"
+      },
+      "mainEntity": {
+        "@id": "https://roccia.ec/#business"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://roccia.ec/mayoristas#gastronorm",
+      "name": "Bandejas gastronorm",
+      "serviceType": "Gelato artesanal al por mayor",
+      "description": "Bandejas y baldes profesionales para servir en vitrina o emplatar en cocina. Bandejas de 5 L y 7 L, baldes de 7 L 35 sabores que rotan, ficha técnica por lote Pedido mínimo: 5 unidades al mes",
+      "provider": {
+        "@id": "https://roccia.ec/#business"
+      },
+      "areaServed": "Quito, Cumbayá, Tumbaco y valles cercanos",
+      "image": "https://roccia.ec/assets/img/mayoristas/gastronorm-1200.webp"
+    },
+    {
+      "@type": "Service",
+      "@id": "https://roccia.ec/mayoristas#envases",
+      "name": "Envases térmicos",
+      "serviceType": "Gelato artesanal al por mayor",
+      "description": "Envases de ½ L y 1 L con tapa hermética, listos para reventa o minibar. Etiqueta Roccia o tu marca Código de lote y trazabilidad Pedido mínimo: 60 envases al mes",
+      "provider": {
+        "@id": "https://roccia.ec/#business"
+      },
+      "areaServed": "Quito, Cumbayá, Tumbaco y valles cercanos",
+      "image": "https://roccia.ec/assets/img/mayoristas/envases-1200.webp"
+    },
+    {
+      "@type": "Service",
+      "@id": "https://roccia.ec/mayoristas#a-medida",
+      "name": "Sabores a medida",
+      "serviceType": "Gelato artesanal al por mayor",
+      "description": "Desarrollamos una receta exclusiva con tu chef y la producimos para ti. 2 a 3 rondas de degustación Confidencialidad y exclusividad por zona Etiquetado con tu marca",
+      "provider": {
+        "@id": "https://roccia.ec/#business"
+      },
+      "areaServed": "Quito, Cumbayá, Tumbaco y valles cercanos",
+      "image": "https://roccia.ec/assets/img/mayoristas/a-medida-1200.webp"
+    }
+  ]
 }
 </script>
 
@@ -75,16 +121,17 @@
   <p class="sel-kick">Tres formatos</p>
   <div class="sel-follow"><div class="sel-float"><img class="ph" alt="" draggable="false"><img class="ph" alt="" draggable="false"></div></div>
   <div class="sel-copy">
-    <p class="sel-eyebrow"></p>
-    <h2></h2>
-    <p class="sel-phrase"></p>
-    <ul class="sel-points" hidden></ul>
+    <p class="sel-eyebrow">Para vitrina y cocina</p>
+    <h2>Bandejas gastronorm</h2>
+    <p class="sel-phrase">Bandejas y baldes profesionales para servir en vitrina o emplatar en cocina.</p>
+    <ul class="sel-points"><li>Bandejas de 5 L y 7 L, baldes de 7 L</li><li>35 sabores que rotan, ficha técnica por lote</li><li>Pedido mínimo: 5 unidades al mes</li></ul>
     <div class="sel-meta"><span class="sel-count"></span><a class="btn-solid" href="#contacto">Pedir propuesta</a></div>
   </div>
   <button type="button" class="sel-arrow prev" aria-label="Anterior">&#8249;</button>
   <button type="button" class="sel-arrow next" aria-label="Siguiente">&#8250;</button>
   <div class="sel-thumbs" role="group" aria-label="Formatos profesionales"></div>
   <p class="sr-only sel-live" aria-live="polite"></p>
+  <!-- pre:lista-formatos --><div class="sr-only"><h3>Formatos profesionales</h3><ul><li><strong>Bandejas gastronorm</strong> (Para vitrina y cocina): Bandejas y baldes profesionales para servir en vitrina o emplatar en cocina. Bandejas de 5 L y 7 L, baldes de 7 L. 35 sabores que rotan, ficha técnica por lote. Pedido mínimo: 5 unidades al mes.</li><li><strong>Envases térmicos</strong> (Para reventa y hotel): Envases de ½ L y 1 L con tapa hermética, listos para reventa o minibar. Etiqueta Roccia o tu marca. Código de lote y trazabilidad. Pedido mínimo: 60 envases al mes.</li><li><strong>Sabores a medida</strong> (Tu marca, nuestra técnica): Desarrollamos una receta exclusiva con tu chef y la producimos para ti. 2 a 3 rondas de degustación. Confidencialidad y exclusividad por zona. Etiquetado con tu marca.</li></ul></div><!-- /pre:lista-formatos -->
 </section>
 
 <div id="mas">

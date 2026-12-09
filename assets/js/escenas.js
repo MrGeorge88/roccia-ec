@@ -11,7 +11,7 @@
 
   // Carta completa en el diálogo
   const grid = $("#carta-grid");
-  (window.ROCCIA_CARTA || []).forEach(([fam, list]) => {
+  if (grid && !grid.children.length) (window.ROCCIA_CARTA || []).forEach(([fam, list]) => {
     const s = document.createElement("section"), h = document.createElement("h3"), ul = document.createElement("ul");
     h.textContent = fam; list.forEach((n) => { const li = document.createElement("li"); li.textContent = n; ul.append(li); });
     s.append(h, ul); grid.append(s);
