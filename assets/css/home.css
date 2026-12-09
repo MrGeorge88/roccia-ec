@@ -437,3 +437,5 @@ dialog h2{color:var(--prof)}
   .rows div{grid-template-columns:minmax(0,1fr);gap:6px}
 }
 @media (max-width:520px){.form .two{grid-template-columns:minmax(0,1fr)}}
+.sel-arrow.prev{left:calc(50% - 32dvh - 28px)}
+.sel-arrow.next{left:calc(50% + 32dvh - 28px)}
