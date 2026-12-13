@@ -25,7 +25,7 @@ window.ROCCIA_SABORES = (() => {
 
 window.ROCCIA_CARTA = [
   ["Leche y crema", ["Pistacho", "Tiramisú", "Stracciatella", "Mascarpone y berries", "Vainilla francesa", "Cookies and cream", "Higos con queso", "Yogurt", "3 leches", "Cheesecake de maracuyá", "Chicle", "Ron pasas", "Menta", "Mocca", "Banana", "Café", "Coco"]],
-  ["Frutales al agua · veganos", ["Uva", "Naranjilla", "Mora", "Frutilla", "Taxo", "Guanábana", "Mandarina", "Mango", "Limón siciliano", "Coco", "Coco-limón", "Uvilla", "Maracuyá", "Frambuesa", "Yogurt", "Café"]],
+  ["Frutales al agua · veganos", ["Uva", "Naranjilla", "Mora", "Frutilla", "Taxo", "Guanábana", "Mandarina", "Mango", "Limón siciliano", "Coco", "Coco-limón", "Uvilla", "Maracuyá", "Frambuesa"]],
   ["Chocolates", ["Chocolate blanco", "Nocciolino", "Choco avellana", "Chocolate intenso"]],
   ["Dulces de leche", ["Dulce de leche", "Dulce de leche granizado"]],
   ["Edición limitada", ["Dulce banana", "Chocolate Dubai", "Cotton candy", "Yogurt pistacho", "Cookie dough"]]
