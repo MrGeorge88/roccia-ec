@@ -27,8 +27,8 @@ function fill(sec, cls, html) {
 function block(name, html) { return `<!-- pre:${name} -->${html}<!-- /pre:${name} -->`; }
 function upsert(sec, name, html, beforeClose) {
   const re = new RegExp(`<!-- pre:${name} -->[\\s\\S]*?<!-- /pre:${name} -->`);
-  if (re.test(sec)) return sec.replace(re, block(name, html));
-  return sec.replace(beforeClose, `  ${block(name, html)}\n${beforeClose}`);
+  if (re.test(sec)) return sec.replace(re, () => block(name, html));
+  return sec.replace(beforeClose, () => `  ${block(name, html)}\n${beforeClose}`);
 }
 
 function renderSel(html, id, items, label) {
@@ -70,7 +70,8 @@ function ldUpdate(html, nodes, wrapGraph) {
     const k = doc["@graph"].findIndex((x) => x["@id"] === n["@id"]);
     if (k >= 0) doc["@graph"][k] = n; else doc["@graph"].push(n);
   }
-  return html.replace(re, `$1\n${JSON.stringify(doc, null, 2)}\n$3`);
+  const json = JSON.stringify(doc, null, 2);
+  return html.replace(re, (_m, a, _b, c) => `${a}\n${json}\n${c}`);
 }
 
 const BIZ = { "@id": "https://roccia.ec/#business" };
@@ -112,7 +113,7 @@ write("index.html", (h) => {
   h = renderSel(h, "casa", DATA.ROCCIA_CASA, "De la casa");
   // Carta completa dentro del diálogo
   const carta = DATA.ROCCIA_CARTA.map(([fam, list]) => `<section><h3>${esc(fam)}</h3><ul>${list.map((n) => `<li>${esc(n)}</li>`).join("")}</ul></section>`).join("");
-  h = h.replace(/(<div class="carta-grid" id="carta-grid">)[\s\S]*?(<\/div>)/, `$1${carta}$2`);
+  h = h.replace(/(<div class="carta-grid" id="carta-grid">)[\s\S]*?(<\/div>)/, (_m, a, b) => a + carta + b);
   return ldUpdate(h, [menuNode()]);
 });
 write("eventos.html", (h) => renderSel(h, "formatos", inlineData(h, "ROCCIA_EVENTOS"), "Formatos para eventos"));
