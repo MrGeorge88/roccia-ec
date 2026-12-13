@@ -12,7 +12,7 @@
     const hb = top.getBoundingClientRect().bottom;
     const insel = $$(".sel").some((el) => { const r = el.getBoundingClientRect(); return r.top < hb && r.bottom > hb; });
     top.classList.toggle("insel", insel);
-    top.classList.toggle("over", !insel && hero.getBoundingClientRect().bottom < hb + 10);
+    top.classList.toggle("over", !insel && (!hero || hero.getBoundingClientRect().bottom < hb + 10));
     top.classList.toggle("nocta", closer.getBoundingClientRect().top < innerHeight * .85);
     if (!reduce && heroImg) {
       const k = Math.min(1, Math.max(0, scrollY / innerHeight));

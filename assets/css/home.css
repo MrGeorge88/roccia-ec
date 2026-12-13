@@ -439,15 +439,3 @@ dialog h2{color:var(--prof)}
 @media (max-width:520px){.form .two{grid-template-columns:minmax(0,1fr)}}
 .sel-arrow.prev{left:calc(50% - 32dvh - 28px)}
 .sel-arrow.next{left:calc(50% + 32dvh - 28px)}
-/* ── Home: precios por tamaño (dic 2026) ─────────────────── */
-.sizes{list-style:none;margin:clamp(24px,4vw,44px) 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.6vw,20px)}
-.sizes li{border:2px solid rgba(250,244,224,.22);border-radius:20px;padding:clamp(16px,2vw,24px);display:flex;flex-direction:column;gap:6px}
-.sizes span{font:600 15px/1.2 "Familjen Grotesk",sans-serif;opacity:.85}
-.sizes b{font:700 clamp(1.8rem,3vw,2.6rem)/1 "Familjen Grotesk",sans-serif;color:var(--ama)}
-.sizes small{font-size:13px;opacity:.7}
-.sizes-more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin:clamp(24px,3vw,36px) 0 0;max-width:1000px}
-.sizes-more p{margin:0;opacity:.9}
-.sizes-more b{font-family:"Familjen Grotesk",sans-serif;color:var(--crema)}
-.sizes-note{font-size:14px;opacity:.7;margin:18px 0 24px!important}
-#nosotros .steps{margin-top:clamp(20px,3vw,36px)}
-@media (max-width:820px){.sizes{grid-template-columns:repeat(2,minmax(0,1fr))}.sizes li:last-child{grid-column:1/-1}.sizes-more{grid-template-columns:minmax(0,1fr)}}
