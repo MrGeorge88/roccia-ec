@@ -1,0 +1,27 @@
+# Publica los precios 2027 (opción B) el martes 5 de enero de 2027 a las 06:00 de Quito.
+# Lleva main a la rama precios-2027-b (avance directo). Esa rama borra este archivo,
+# así que después de correr una vez ya no vuelve a existir en main.
+name: Precios 2027 (5 de enero)
+on:
+  schedule:
+    - cron: '0 11 5 1 *'   # 11:00 UTC = 06:00 en Quito
+    - cron: '0 13 5 1 *'   # segundo intento, 08:00 en Quito, por si el primero no corre
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: precios-2027
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Llevar main a precios-2027-b
+        run: |
+          hoy=$(TZ=America/Guayaquil date +%Y-%m-%d)
+          if [[ "$hoy" < "2027-01-05" ]]; then echo "Hoy es $hoy: antes del 5 de enero no se publica."; exit 0; fi
+          git fetch origin precios-2027-b
+          if git merge-base --is-ancestor origin/precios-2027-b origin/main; then echo "Ya publicado."; exit 0; fi
+          git merge-base --is-ancestor origin/main origin/precios-2027-b || { echo "main cambió desde que se preparó la rama: no es avance directo, revisar a mano."; exit 1; }
+          git push origin origin/precios-2027-b:main
