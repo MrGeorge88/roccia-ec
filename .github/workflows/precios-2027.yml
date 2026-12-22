@@ -1,12 +1,17 @@
 # Publica los precios 2027 (opción B) el martes 5 de enero de 2027 a las 06:00 de Quito.
-# Lleva main a la rama precios-2027-b (avance directo). Esa rama borra este archivo,
-# así que después de correr una vez ya no vuelve a existir en main.
+# Lleva main a la rama precios-2027-b (avance directo). Si main ya contiene la rama,
+# no hace nada, así que en años siguientes no repite. Borrar este archivo después del 5-ene.
 name: Precios 2027 (5 de enero)
 on:
   schedule:
     - cron: '0 11 5 1 *'   # 11:00 UTC = 06:00 en Quito
     - cron: '0 13 5 1 *'   # segundo intento, 08:00 en Quito, por si el primero no corre
   workflow_dispatch:
+    inputs:
+      prueba:
+        description: 'Solo prueba: copia la rama a prueba-push-precios-2027, sin tocar main'
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency: precios-2027
@@ -17,7 +22,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Prueba del push (no toca main)
+        if: ${{ inputs.prueba == true }}
+        run: |
+          git fetch origin precios-2027-b
+          git push origin origin/precios-2027-b:refs/heads/prueba-push-precios-2027
       - name: Llevar main a precios-2027-b
+        if: ${{ inputs.prueba != true }}
         run: |
           hoy=$(TZ=America/Guayaquil date +%Y-%m-%d)
           if [[ "$hoy" < "2027-01-05" ]]; then echo "Hoy es $hoy: antes del 5 de enero no se publica."; exit 0; fi
