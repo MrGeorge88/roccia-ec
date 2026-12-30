@@ -10,8 +10,8 @@ window.ROCCIA_LAYERS = {
    "1920": "/assets/img/escenas/d-s1-mid-1920.webp"
   },
   "near": {
-   "3840": "/assets/img/escenas/d-s1-near-galleta-3840.webp",
-   "1920": "/assets/img/escenas/d-s1-near-galleta-1920.webp"
+   "3840": "/assets/img/escenas/d-s1-near-galleta-arriba-3840.webp",
+   "1920": "/assets/img/escenas/d-s1-near-galleta-arriba-1920.webp"
   }
  },
  "s2": {
