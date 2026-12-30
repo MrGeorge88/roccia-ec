@@ -151,7 +151,7 @@
   // Arranque automático de los selectores de la página
   const boot = () => {
     const S = document.getElementById("sabores");
-    if (S && window.ROCCIA_SABORES) RocciaSelector(S, window.ROCCIA_SABORES, { dir: "sabores", hook: "ROCCIA_SELECTOR", eyebrow: (f) => f.group + (f.group === "Frutales" ? " · veganos" : "") });
+    if (S && window.ROCCIA_SABORES) RocciaSelector(S, window.ROCCIA_SABORES, { dir: "sabores-galleta", hook: "ROCCIA_SELECTOR", eyebrow: (f) => f.group + (f.group === "Frutales" ? " · veganos" : "") });
     document.querySelectorAll(".sel[data-items]").forEach((el) => {
       RocciaSelector(el, window[el.dataset.items], { dir: el.dataset.dir, tabs: el.dataset.tabs !== "no", eyebrow: el.dataset.eyebrow ? () => el.dataset.eyebrow : null, hook: el.dataset.hook });
     });

@@ -2,8 +2,11 @@
 """Genera las imágenes del home por escenas a partir de las generaciones de Nano Banana 3.
 
 Lee tools/imagenes-manifest.json, baja cada PNG (o lo toma de --raw si ya está bajado)
-y escribe WebP en assets/img/escenas y assets/img/sabores, más assets/js/layers.js
+y escribe WebP en assets/img/escenas, más assets/js/layers.js
 y assets/img/og-escenas-galleta-arriba.jpg.
+
+Los 16 sabores con la galleta redonda (30-dic-2026) viven en assets/img/sabores-galleta
+y no se regeneran: el manifiesto todavía apunta a las fotos viejas con la oblea triangular.
 
 Uso:  python3 tools/build_images.py            (baja de la CDN de Higgsfield)
       python3 tools/build_images.py --raw DIR  (usa PNG ya bajados: DIR/<clave>.png)
@@ -15,7 +18,6 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ESC = os.path.join(ROOT, "assets/img/escenas")
-SAB = os.path.join(ROOT, "assets/img/sabores")
 
 # Vaso de la portada (capa cercana): centro x y alto relativos al cuadro 16:9
 NEAR_CX, NEAR_H, NEAR_BOTTOM = .80, .78, 1.06
@@ -69,10 +71,9 @@ def main():
     a = ap.parse_args()
     m = json.load(open(os.path.join(ROOT, "tools/imagenes-manifest.json")))
     base = m["base"]
-    os.makedirs(ESC, exist_ok=True); os.makedirs(SAB, exist_ok=True)
+    os.makedirs(ESC, exist_ok=True)
 
     jobs = [("esc", k, v) for k, v in m["escenas"].items() if not k.endswith(".full") or k == "s1.full"]
-    jobs += [("sab", k, v) for k, v in m["sabores"].items()]
     jobs += [("prod", k, v) for k, v in m.get("productos", {}).items()]
     jobs += [("pag", k, v) for k, v in m.get("paginas", {}).items()]
     if a.solo:  # solo productos y portadas de páginas (más rápido)
@@ -105,12 +106,6 @@ def main():
             cur = cur.setdefault(part, {})
         cur[parts[-1]] = node
         print("escena", k)
-
-    for (t, k), im in imgs.items():
-        if t != "sab":
-            continue
-        producto(im, SAB, k)
-        print("sabor", k)
 
     for (t, k), im in imgs.items():
         if t != "prod":
