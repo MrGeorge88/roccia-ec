@@ -3,7 +3,7 @@
 
 Lee tools/imagenes-manifest.json, baja cada PNG (o lo toma de --raw si ya está bajado)
 y escribe WebP en assets/img/escenas y assets/img/sabores, más assets/js/layers.js
-y assets/img/og-escenas.jpg.
+y assets/img/og-escenas-galleta.jpg.
 
 Uso:  python3 tools/build_images.py            (baja de la CDN de Higgsfield)
       python3 tools/build_images.py --raw DIR  (usa PNG ya bajados: DIR/<clave>.png)
@@ -86,6 +86,9 @@ def main():
         if t != "esc" or k.endswith(".full"):
             continue
         im = im.convert("RGBA") if k != "s1.near" else near_layer(im, W, H)
+        if k == "s1.near":  # vaso con la galleta redonda (30-dic-2026): se retocó a mano, no se regenera
+            layers.setdefault("s1", {})["near"] = {str(w): f"/assets/img/escenas/d-s1-near-galleta-{w}.webp" for w in (3840, 1920)}
+            continue
         if im.size != (W, H):
             im = im.resize((W, H), Image.LANCZOS)
         if k.endswith(".scene"):
@@ -138,9 +141,9 @@ def main():
     logo = Image.open(os.path.join(ROOT, "assets/img/logo-crema.png")).convert("RGBA")
     lw = 560; logo = logo.resize((lw, round(logo.height * lw / logo.width)), Image.LANCZOS)
     full = full.convert("RGBA"); full.alpha_composite(logo, ((1200 - lw) // 2, 70))
-    near = near_layer(imgs[("esc", "s1.near")], 1200, 675).crop((0, 22, 1200, 652))
+    near = Image.open(os.path.join(ESC, "d-s1-near-galleta-3840.webp")).convert("RGBA").resize((1200, 675), Image.LANCZOS).crop((0, 22, 1200, 652))
     full.alpha_composite(near)
-    full.convert("RGB").save(os.path.join(ROOT, "assets/img/og-escenas.jpg"), "JPEG", quality=84)
+    full.convert("RGB").save(os.path.join(ROOT, "assets/img/og-escenas-galleta.jpg"), "JPEG", quality=84)
     print("listo")
 
 
