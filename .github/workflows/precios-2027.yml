@@ -1,11 +1,12 @@
-# Publica los precios 2027 (opción B) el martes 5 de enero de 2027 a las 06:00 de Quito.
+# Publica los precios 2027 (opción B) el viernes 1 de enero de 2027 a las 00:05 de Quito.
 # Lleva main a la rama precios-2027-b (avance directo). Si main ya contiene la rama,
-# no hace nada, así que en años siguientes no repite. Borrar este archivo después del 5-ene.
-name: Precios 2027 (5 de enero)
+# no hace nada, así que en años siguientes no repite. Borrar este archivo después del 1-ene.
+name: Precios 2027 (1 de enero)
 on:
   schedule:
-    - cron: '0 11 5 1 *'   # 11:00 UTC = 06:00 en Quito
-    - cron: '0 13 5 1 *'   # segundo intento, 08:00 en Quito, por si el primero no corre
+    - cron: '5 5 1 1 *'    # 05:05 UTC = 00:05 en Quito
+    - cron: '0 11 1 1 *'   # segundo intento, 06:00 en Quito, por si el primero no corre
+    - cron: '0 13 1 1 *'   # tercer intento, 08:00 en Quito
   workflow_dispatch:
     inputs:
       prueba:
@@ -31,7 +32,7 @@ jobs:
         if: ${{ inputs.prueba != true }}
         run: |
           hoy=$(TZ=America/Guayaquil date +%Y-%m-%d)
-          if [[ "$hoy" < "2027-01-05" ]]; then echo "Hoy es $hoy: antes del 5 de enero no se publica."; exit 0; fi
+          if [[ "$hoy" < "2027-01-01" ]]; then echo "Hoy es $hoy: antes del 1 de enero no se publica."; exit 0; fi
           git fetch origin precios-2027-b
           if git merge-base --is-ancestor origin/precios-2027-b origin/main; then echo "Ya publicado."; exit 0; fi
           git merge-base --is-ancestor origin/main origin/precios-2027-b || { echo "main cambió desde que se preparó la rama: no es avance directo, revisar a mano."; exit 1; }
